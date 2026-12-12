@@ -14,19 +14,19 @@ lint = [
 [tool.ruff]
 include = [
     "generate-docs.py",
+    "subst-release-info.py",
+    "update-doc-versions.py",
     # == The following files are not ready to be checked yet
     # "generate-workflows.py",
-    # "subst-release-info.py",
-    # "update-doc-versions.py",
 ]
 
 [tool.pyrefly]
 project-includes = [
     "generate-docs.py",
+    "subst-release-info.py",
+    "update-doc-versions.py",
     # == The following files are not ready to be checked yet
     # "generate-workflows.py",
-    # "subst-release-info.py",
-    # "update-doc-versions.py",
 ]
 
 # Needed so pip/uv can build this metadata-only project without trying to
