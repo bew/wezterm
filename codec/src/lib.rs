@@ -448,6 +448,8 @@ pub const CODEC_VERSION: usize = 46;
 // Each struct has an explicit identifying number.
 // This allows removal of obsolete structs,
 // and defining newer structs as the protocol evolves.
+//
+// Make sure to update CODEC_VERSION when making backwards incompatible changes.
 pdu! {
     ErrorResponse: 0,
     Ping: 1,
