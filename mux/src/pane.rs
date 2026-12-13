@@ -233,9 +233,13 @@ pub trait Pane: Downcast + Send + Sync {
         self.for_each_logical_line_in_stable_range_mut(lines, &mut ApplyHyperLinks { rules });
     }
 
-    /// Returns render related dimensions
+    /// Returns render related dimensions.
+    ///
+    /// note: Notably used to map between viewport rows/cells and stable row indices,
+    /// and to size/position the rendered cell grid.
     fn get_dimensions(&self) -> RenderableDimensions;
 
+    /// Returns the title of the pane, usually set by a running program.
     fn get_title(&self) -> String;
     fn get_progress(&self) -> Progress {
         Progress::None

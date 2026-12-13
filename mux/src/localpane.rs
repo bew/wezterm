@@ -446,11 +446,13 @@ impl Pane for LocalPane {
         }
     }
 
+    /// Returns the title of the pane set by a running program.
+    /// If unset, try to derive a title from the foreground process name.
     fn get_title(&self) -> String {
         let title = self.terminal.lock().get_title().to_string();
-        // If the title is the default pane title, then try to spice
-        // things up a bit by returning the process basename instead
-        if title == "wezterm" {
+        // When the title is empty or the default pane title try to show
+        // the process basename instead.
+        if title.is_empty() || title == "wezterm" {
             if let Some(proc_name) = self.get_foreground_process_name(CachePolicy::AllowStale) {
                 let proc_name = std::path::Path::new(&proc_name);
                 if let Some(name) = proc_name.file_name() {
